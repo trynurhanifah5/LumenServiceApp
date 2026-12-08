@@ -19,4 +19,14 @@ class Post extends Model
         'user_id',
         'published_at',
     ];
+
+    /** -----Realationship----- */
+    /**
+     * Get the user for the blog post.
+     * ini untuk menghubungkan model User dengan Model Post
+     */
+    public function user()
+    {
+        return $this->belongsTo('App\Models\User');
+    }
 }
