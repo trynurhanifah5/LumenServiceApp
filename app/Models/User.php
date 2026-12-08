@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Contracts\Auth\Access\Authorizable as AuthorizableContract;
 use Illuminate\Contracts\Auth\Authenticatable as AuthenticatableContract;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-
 use Tymon\JWTAuth\Contracts\JWTSubject;
 
 class User extends Model implements AuthenticatableContract, AuthorizableContract, JWTSubject
@@ -56,13 +55,22 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
         return [];
     }
 
-    /** -----Realationship----- */
+    /** ----- Relationship ----- */
+
     /**
      * Get the posts for the user.
-     * ini untuk menghubungkan model User dengan Model Post
+     * Menghubungkan model User dengan model Post.
      */
     public function posts()
     {
-        return $this->hasMany('App\Model\Post');
+        return $this->hasMany(Post::class);
+    }
+
+    /**
+     * Get the comments for the user.
+     */
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
     }
 }

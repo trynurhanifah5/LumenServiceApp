@@ -20,13 +20,22 @@ class Post extends Model
         'published_at',
     ];
 
-    /** -----Realationship----- */
+    /** ----- Relationship ----- */
+
     /**
      * Get the user for the blog post.
-     * ini untuk menghubungkan model User dengan Model Post
+     * Menghubungkan model Post dengan model User.
      */
     public function user()
     {
-        return $this->belongsTo('App\Models\User');
+        return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Get the comments for the blog post.
+     */
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
     }
 }
