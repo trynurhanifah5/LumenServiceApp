@@ -88,11 +88,23 @@ $router->group(['prefix' => 'auth'], function () use ($router) {
     $router->post('/login', 'AuthController@login');
 });
 
-// Post
-Route::group(['middleware' => ['auth']], function ($router) {
+// Public User (tanpa middleware auth: Read All & Read Detail)
+$router->get('/public/posts', 'PublicPostsController@index');
+$router->get('/public/post/{id}', 'PublicPostsController@show');
+
+// Post (Authenticated: admin & editor)
+$router->group(['middleware' => 'auth'], function () use ($router) {
     $router->get('/posts', 'PostsController@index');
     $router->post('/posts', 'PostsController@store');
-    $router->get('/posts/{id}', 'PostsController@update');
+    $router->post('/post', 'PostsController@store');
+    $router->get('/posts/{id}', 'PostsController@show');
+    $router->get('/post/{id}', 'PostsController@show');
     $router->put('/posts/{id}', 'PostsController@update');
+    $router->put('/post/{id}', 'PostsController@update');
     $router->delete('/posts/{id}', 'PostsController@destroy');
+    $router->delete('/post/{id}', 'PostsController@destroy');
+
+    // public routing
+    $router->get('/public/posts', 'PublicController\PostsController@index');
+    $router->get('/public/post/{id}', 'PublicController\PostController@show');
 });
