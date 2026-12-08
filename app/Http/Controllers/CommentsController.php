@@ -8,7 +8,6 @@ use Illuminate\Http\Request;
 
 class CommentsController extends Controller
 {
-    // Publik: ambil semua komentar pada post tertentu beserta nama user
     public function indexByPost($postId)
     {
         $post = Post::find($postId);
@@ -27,7 +26,6 @@ class CommentsController extends Controller
         return response()->json($comments, 200);
     }
 
-    // Terautentikasi (JWT): tambah komentar pada post tertentu
     public function store(Request $request, $postId)
     {
         $this->validate($request, [
