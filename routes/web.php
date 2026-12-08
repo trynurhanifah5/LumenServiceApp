@@ -79,12 +79,17 @@ $router->group(['prefix' => 'auth'], function () use ($router) {
     $router->post('/login', 'AuthController@login');
 });
 
-// Public Posts (Tanpa middleware auth: Read All & Read Detail)
+// Public Posts & Comments (Tanpa middleware auth)
 $router->get('/public/posts', 'PublicController\PostsController@index');
 $router->get('/public/post/{id}', 'PublicController\PostsController@show');
+$router->get('/public/post/{id}/comments', 'CommentsController@indexByPost');
 
-// Posts (Authenticated: admin & editor)
+// Public User Profile (One-to-One)
+$router->get('/public/users/{id}/profile', 'ProfilesController@show');
+
+// Authenticated Routes (JWT)
 $router->group(['middleware' => 'auth'], function () use ($router) {
+    // Posts
     $router->get('/posts', 'PostsController@index');
     $router->post('/posts', 'PostsController@store');
     $router->post('/post', 'PostsController@store');
@@ -94,4 +99,10 @@ $router->group(['middleware' => 'auth'], function () use ($router) {
     $router->put('/post/{id}', 'PostsController@update');
     $router->delete('/posts/{id}', 'PostsController@destroy');
     $router->delete('/post/{id}', 'PostsController@destroy');
+
+    // Comments (One-to-Many)
+    $router->post('/posts/{id}/comments', 'CommentsController@store');
+
+    // Profile (One-to-One)
+    $router->post('/profile', 'ProfilesController@upsert');
 });
