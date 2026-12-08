@@ -96,9 +96,7 @@ $router->group(['middleware' => 'auth'], function () use ($router) {
     $router->get('/posts/{id}', 'PostsController@show');
     $router->get('/post/{id}', 'PostsController@show');
     $router->put('/posts/{id}', 'PostsController@update');
-    $router->put('/post/{id}', 'PostsController@update');
     $router->delete('/posts/{id}', 'PostsController@destroy');
-    $router->delete('/post/{id}', 'PostsController@destroy');
 
     // Comments (One-to-Many)
     $router->post('/posts/{id}/comments', 'CommentsController@store');
