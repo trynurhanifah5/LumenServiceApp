@@ -21,7 +21,9 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
      * @var string[]
      */
     protected $fillable = [
-        'name', 'email', 'password',
+        'name',
+        'email',
+        'password',
     ];
 
     /**
@@ -36,8 +38,8 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
     /**
      * JWT Implementation
      * Get the identifier that will be stored in the subject claim of the JWT.
-     * 
-     * @return mixed 
+     *
+     * @return mixed
      */
     public function getJWTIdentifier()
     {
@@ -46,11 +48,21 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
 
     /**
      * Return a key value array, containing any custom claims to be added to the JWT.
-     * 
+     *
      * @return array
      */
     public function getJWTCustomClaims()
     {
         return [];
+    }
+
+    /** -----Realationship----- */
+    /**
+     * Get the posts for the user.
+     * ini untuk menghubungkan model User dengan Model Post
+     */
+    public function posts()
+    {
+        return $this->hasMany('App\Model\Post');
     }
 }
