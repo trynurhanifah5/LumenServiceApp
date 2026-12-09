@@ -39,19 +39,27 @@ class CommentsController extends Controller
             return $post;
         }
 
-        $userId = auth()->id()
-            ?? optional($request->user())->id
-            ?? $request->input('user_id');
+        $user = auth()->user() ?? $request->user();
+        $userId = $user?->id ?? $request->input('user_id');
 
         if (!$userId) {
             return response()->json(['message' => 'User tidak teridentifikasi'], 401);
         }
 
+        $commenterName = $user?->name
+            ?? $request->input('commenter_name')
+            ?? 'User';
+
         $comment = Comment::create([
-            'body'    => $request->input('body'),
-            'user_id' => $userId,
-            'post_id' => $id,
+            'body'           => $request->input('body'),
+            'commenter_name' => $commenterName,
+            'user_id'        => $userId,
+            'post_id'        => $id,
         ]);
+
+        $comment->load(['user' => function ($query) {
+            $query->select('id', 'name');
+        }]);
 
         return response()->json($comment, 201);
     }
