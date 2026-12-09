@@ -99,4 +99,10 @@ $router->group(['middleware' => 'auth'], function () use ($router) {
 
     // Profile
     $router->post('/profile', 'ProfilesController@upsert');
+
+    $router->get('/public/users/{id}/profile', 'ProfilesController@show');
+
+    $router->group(['middleware' => 'auth'], function () use ($router) {
+        $router->post('/profile', 'ProfilesController@upsert');
+    });
 });
