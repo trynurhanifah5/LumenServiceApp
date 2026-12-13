@@ -104,3 +104,4 @@ $router->group(['middleware' => 'auth'], function () use ($router) {
 
 // profile routing
 $router->get('/profile/{userId}', 'ProfilesController@show');
+$router->get('/profile/image/{imageName}', 'ProfilesController@image');
