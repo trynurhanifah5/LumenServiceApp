@@ -98,11 +98,6 @@ $router->group(['middleware' => 'auth'], function () use ($router) {
     $router->post('/posts/{id}/comments', 'CommentsController@store');
 
     // Profile
+    $router->post('/profiles', 'ProfilesController@store');
     $router->post('/profile', 'ProfilesController@upsert');
-
-    $router->get('/public/users/{id}/profile', 'ProfilesController@show');
-
-    $router->group(['middleware' => 'auth'], function () use ($router) {
-        $router->post('/profile', 'ProfilesController@upsert');
-    });
 });
