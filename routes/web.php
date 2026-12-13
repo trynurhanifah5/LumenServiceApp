@@ -101,3 +101,6 @@ $router->group(['middleware' => 'auth'], function () use ($router) {
     $router->post('/profiles', 'ProfilesController@store');
     $router->post('/profile', 'ProfilesController@upsert');
 });
+
+// profile routing
+$router->get('/profile/{userId}', 'ProfilesController@show');
