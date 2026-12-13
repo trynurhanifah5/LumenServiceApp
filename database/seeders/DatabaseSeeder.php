@@ -2,18 +2,18 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     *
-     * @return void
-     */
-    public function run()
+    public function run(): void
     {
-        // $this->call('UsersTableSeeder');
+        User::create([
+            'name'     => 'User Baru',
+            'email'    => 'userbaru@gmail.com',
+            'password' => Hash::make('password123'),
+        ]);
     }
 }
