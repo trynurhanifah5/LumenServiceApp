@@ -3,28 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Profile;
-use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class ProfilesController extends Controller
 {
-    public function show($id): JsonResponse
-    {
-        $user = User::with('profile')->find($id);
-
-        if (!$user) {
-            return response()->json(['message' => 'User tidak ditemukan'], 404);
-        }
-
-        if (!$user->profile) {
-            return response()->json(['message' => 'Profil belum tersedia'], 404);
-        }
-
-        return response()->json($user->profile, 200);
-    }
-
     /**
      * Store a newly created resource in storage.
      *
@@ -84,6 +68,23 @@ class ProfilesController extends Controller
 
         // Save profile
         $profile->save();
+
+        return response()->json($profile, 200);
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $userId
+     * @return \Illuminate\Http\Response
+     */
+    public function show($userId)
+    {
+        $profile = Profile::where('user_id', $userId)->first();
+
+        if (!$profile) {
+            abort(404);
+        }
 
         return response()->json($profile, 200);
     }
