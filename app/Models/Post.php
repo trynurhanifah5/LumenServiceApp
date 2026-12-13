@@ -18,6 +18,7 @@ class Post extends Model
         'views_count',
         'user_id',
         'published_at',
+        'image',
     ];
 
     /** ----- Relationship ----- */
