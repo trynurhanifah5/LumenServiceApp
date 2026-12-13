@@ -58,11 +58,19 @@ class PostsController extends Controller
             'title'   => 'required|min:5',
             'content' => 'required|min:10',
             'status'  => 'required|in:draft,published',
+            'image'   => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
-        $input = $request->all();
+        $input = $request->except('image');
         // Otomatis assign user_id dari user yang sedang login via JWT token
         $input['user_id'] = Auth::id();
+
+        if ($request->hasFile('image')) {
+            $titleSlug = preg_replace('/[^A-Za-z0-9\-]/', '_', $request->input('title'));
+            $imageName = Auth::id() . '_' . time() . '_' . $titleSlug;
+            $request->file('image')->move(storage_path('uploads/image_post'), $imageName);
+            $input['image'] = $imageName;
+        }
 
         $post = Post::create($input);
 
@@ -132,9 +140,26 @@ class PostsController extends Controller
             'title'   => 'required|min:5',
             'content' => 'required|min:10',
             'status'  => 'required|in:draft,published',
+            'image'   => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
-        $post->fill($request->all());
+        $post->fill($request->except('image'));
+
+        if ($request->hasFile('image')) {
+            // Hapus gambar lama jika ada
+            if ($post->image) {
+                $oldImagePath = storage_path('uploads/image_post') . '/' . $post->image;
+                if (file_exists($oldImagePath)) {
+                    unlink($oldImagePath);
+                }
+            }
+
+            $titleSlug = preg_replace('/[^A-Za-z0-9\-]/', '_', $request->input('title'));
+            $imageName = Auth::id() . '_' . time() . '_' . $titleSlug;
+            $request->file('image')->move(storage_path('uploads/image_post'), $imageName);
+            $post->image = $imageName;
+        }
+
         $post->save();
 
         return response()->json([
@@ -165,8 +190,36 @@ class PostsController extends Controller
             ], 403);
         }
 
+        if ($post->image) {
+            $imagePath = storage_path('uploads/image_post') . '/' . $post->image;
+            if (file_exists($imagePath)) {
+                unlink($imagePath);
+            }
+        }
+
         $post->delete();
 
         return response()->json(['message' => 'Post berhasil dihapus'], 200);
+    }
+
+    /**
+     * Display the specified post image.
+     *
+     * @param string $imageName
+     * @return \Illuminate\Http\Response
+     */
+    public function image($imageName)
+    {
+        $imagePath = storage_path('uploads/image_post') . '/' . $imageName;
+
+        if (file_exists($imagePath)) {
+            $file = file_get_contents($imagePath);
+            $mimeType = mime_content_type($imagePath) ?: 'image/jpeg';
+            return response($file, 200)->header('Content-Type', $mimeType);
+        }
+
+        return response()->json([
+            'message' => 'Image not found'
+        ], 404);
     }
 }
